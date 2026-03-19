@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Fiton.lk</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.1/css/fontawesome.min.css">
+    <script src="https://kit.fontawesome.com/17d9527542.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+<style>
+  .navbar {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background-color: #ef4ac3;
+    z-index: 1000;
+    width: 100vw;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+.logo img {
+    width: 125px;
+}
+
+nav {
+    flex: 1;
+    text-align: right;
+}
+
+nav ul {
+    display: flex;
+    list-style-type: none;
+    justify-content: flex-end;
+    padding: 0;
+    margin: 0;
+}
+
+nav ul li {
+    display: flex;
+    align-items: center;
+    margin-right: 20px;
+   
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: black;
+    font-size: 16px;
+}
+
+nav ul li i {
+    margin-right: 8px;
+    font-size: 18px;
+    color: black;
+}
+
+    .contact-continer {
+        position: relative;
+        z-index: 10;
+        margin-top: 80px; 
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+    }
+
+    .contact-left {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        gap: 20px;
+    }
+
+    .contact-left-title {
+        font-weight: 600;
+        color: #040404;
+        font-size: 40px;
+        margin-bottom: 5px;
+    }
+
+    .contact-left-title hr {
+        border: none;
+        width: 120px;
+        height: 5px;
+        background-color: #000000;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    .contact-inputs {
+        width: 400px;
+        height: 50px;
+        border: none;
+        outline: none;
+        padding-left: 25px;
+        font-weight: 500;
+        color: #010101;
+        border-radius: 50px;
+    }
+
+    .contact-left textarea {
+        width: 400px;
+        height: 140px;
+        padding-top: 15px;
+        border-radius: 20px;
+        font-size: 16px;
+    }
+
+    .contact-inputs:focus {
+        border: 2px solid #0c0c0c;
+    }
+
+    .contact-inputs::placeholder {
+        color: #090909;
+    }
+
+    .contact-left button {
+        display: flex;
+        align-items: center;
+        padding: 15px 30px;
+        font-size: 16px;
+        color: #202020;
+        gap: 10px;
+        border-radius: 50px;
+        background: linear-gradient(270deg, #d890dc, #da81df);
+        cursor: pointer;
+    }
+
+    .contact-left img {
+        height: 15px;
+    }
+
+    .contact-right img {
+        width: 500px;
+
+        animation: imgg 2s ease-in-out infinite;
+  animation-delay: 2s;
+    }
+
+    
+
+    body{
+    font-family: 'Outfit';
+    background: linear-gradient(#ffdad5,#fff7f9);
+}
+
+
+
+.contact-container1 {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            width: 1500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .contact-row1 {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        .contact-item1 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .contact-item1 img {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 5px;
+        }
+        .map-container1 {
+            width: 100%;
+        }
+        iframe {
+            width: 100%;
+            height: 250px;
+            border: 0;
+            border-radius: 5px;
+        }
+
+        .chat-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.chat-button {
+    width: 60px;
+    height: 60px;
+    background-color: #f0ceea;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.chat-button i {
+    font-size: 24px;
+    color: #333;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.chat-options {
+    display: none;
+    position: absolute;
+    bottom: 70px;
+    right: 10px;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.chat-options a {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f0ceea;
+    border-radius: 50%;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.chat-options a i {
+    font-size: 20px;
+    color: #333;
+}
+
+.chat-options a:hover {
+    transform: scale(1.1);
+}
+
+</style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="navbar">
+            <div class="logo">
+                 <img src="Logo RGB.png" alt="Logo" style="height:60px; width:auto; display:block; padding-left:15px;">
+            </div>
+            <nav>
+                <ul>
+                    <i class="fa-solid fa-arrow-left"></i><a href="cloths.html">Back</a></li>
+                    <br><br><br><br>
+                    <li><i class="fa-solid fa-house"></i><a href="index.html">Home</a></li>
+                    <li><i class="fa-brands fa-unity"></i><a href="about.html">About</a></li>
+                    <li><i class="fa-solid fa-briefcase"></i><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+        </div>
+
+    </div>
+
+    <div class="contact-continer">
+        <form action="https://api.web3forms.com/submit" method="POST" class="contact-left">
+            <div class="contact-left-title">
+                <h2>Get in touch</h2>
+                <hr>
+            </div>
+            <input type="hidden" name="access_key" value="db2a8f47-f25e-4938-bbf9-ab4a4a44262e">
+            <input type="text" name="name" placeholder="Your Name" class="contact-inputs" required>
+            <input type="email" name="email" placeholder="Your Email" class="contact-inputs" required>
+            <textarea name="message" placeholder="Your Message" class="contact-inputs" required></textarea>
+            <button type="submit" class="btn">Submit <img src="assets/arrow_icon.png" alt=""></button>
+        </form>
+        <div class="contact-right">
+            <img src="contact2.png">
+        </div>
+    </div>
+
+    
+
+    <div class="contact-container1">
+
+        <div class="social">
+            <a href="https://www.facebook.com/fiton" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="https://wa.me/+94770355000" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.instagram.com/fitonclothing/" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+<br>
+
+        <div class="contact-item">
+           
+            <div style="margin-left: 550px;">
+                <i class="fa-solid fa-house"></i><strong>Address</strong>
+                No. 184/1, Wakwella Road, Galle, Sri Lanka
+            </div>
+        </div>
+        <br>
+        <div class="contact-item1">
+            
+            <div>
+                <i class="fa-solid fa-phone"></i><strong>Call Us</strong>
+                +94 77 035 5000
+            </div>
+        </div>
+        <br>
+        <div class="contact-item1">
+            
+            <div>
+                <i class="fa-solid fa-envelope"></i><strong>Email Us</strong>
+                fitonlkgalle@gmail.com
+            </div>
+        </div>
+        <br>
+        <div class="map-container1">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.367987731063!2d79.94656687423405!3d6.846413919328195!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae2512f62fa6cb1%3A0x701915e43e1ba010!2sFiton%20Clothing%20(PVT)%20Limited%3A%20T-Shirt%20Printing%20Sri%20Lanka!5e0!3m2!1sen!2slk!4v1739369407503!5m2!1sen!2slk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+
+
+    <div class="chat-container">
+        <div class="chat-button">
+            <i class="fa-brands fa-rocketchat"></i>
+        </div>
+        <div class="chat-options">
+            <a href="https://wa.me/+94770355000" class="whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <br>
+            <a href="https://www.facebook.com/fiton" class="messenger" target="_blank">
+                <i class="fa-brands fa-facebook-messenger"></i>
+            </a>
+            <br>
+            <a href="tel:+94770355000" class="telegram" target="_blank">
+                <i class="fa-solid fa-phone"></i>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+         $(".chat-button").click(function () {
+             $(".chat-options").fadeToggle(300);
+         });
+     });
+     
+        </script>
+
+
+
+    </script>
+</body>
+</html>

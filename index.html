@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiton.lk – precision craft · premium tees</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Outfit (clean & professional) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* -------------------- DESIGN SYSTEM (refined) -------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        :root {
+            /* Light theme — crisp, airy, premium */
+            --bg-primary: #f6f9fc;
+            --bg-surface: #ffffff;
+            --text-primary: #0a1a2b;
+            --text-secondary: #334155;
+            --text-muted: #5f6c80;
+            --border-light: #e2e8f0;
+            --accent-start: #2563eb;
+            --accent-end: #7c3aed;
+            --gradient-accent: linear-gradient(135deg, #2563eb, #7c3aed);
+            --card-shadow: 0 15px 35px -10px rgba(0, 20, 30, 0.1);
+            --card-hover: 0 25px 45px -12px rgba(37, 99, 235, 0.25);
+            --header-bg: rgba(255, 255, 255, 0.80);
+            --footer-bg: #0b1a2a;
+            --footer-text: #f0f4fa;
+            --footer-link: #b7c9e2;
+            --focus-ring: 0 0 0 4px rgba(37, 99, 235, 0.2);
+            --radius-card: 20px;
+            --radius-btn: 40px;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0c111d;
+            --bg-surface: #172032;
+            --text-primary: #edf2f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #96a6bc;
+            --border-light: #293445;
+            --accent-start: #4f83f0;
+            --accent-end: #b47aff;
+            --gradient-accent: linear-gradient(135deg, #4f83f0, #b47aff);
+            --card-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.6);
+            --card-hover: 0 30px 55px -12px #1e2b48;
+            --header-bg: rgba(12, 17, 29, 0.85);
+            --footer-bg: #050a14;
+            --footer-text: #dee8fa;
+            --footer-link: #9dafcc;
+            --focus-ring: 0 0 0 4px rgba(79, 131, 240, 0.35);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.2s ease;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+
+        /* ---------- typography ---------- */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+        .section-title h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+        }
+        .section-title p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* ---------- glass header ---------- */
+        header {
+            background: var(--header-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.9rem 0;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+        .logo span {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 2.5rem;
+        }
+        .nav-links a {
+            text-decoration: none;  /* REMOVED underline */
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--accent-start);
+            border-bottom-color: var(--accent-start);
+        }
+        /* theme toggle */
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-surface);
+            padding: 5px 12px 5px 8px;
+            border-radius: 40px;
+            border: 1px solid var(--border-light);
+            cursor: pointer;
+        }
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--text-muted);
+            border-radius: 34px;
+            transition: 0.25s;
+        }
+        .slider::before {
+            content: "";
+            position: absolute;
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.25s;
+        }
+        input:checked + .slider {
+            background: var(--gradient-accent);
+        }
+        input:checked + .slider::before {
+            transform: translateX(20px);
+        }
+        .toggle-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+        .mobile-menu-btn span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: var(--text-primary);
+            margin: 5px 0;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* ---------- HERO (cinematic) ---------- */
+        .hero {
+            position: relative;
+            height: 92vh;
+            margin-top: 72px;
+            border-radius: 0 0 40px 40px;
+            overflow: hidden;
+        }
+        .hero-slideshow {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.5s cubic-bezier(0.2, 0.9, 0.3, 1), transform 6s ease;
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.05);
+        }
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(130deg, rgba(10, 20, 35, 0.9) 10%, rgba(20, 30, 50, 0.45) 70%);
+        }
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 7%;
+            transform: translateY(-50%);
+            z-index: 10;
+            color: #fff;
+            max-width: 750px;
+            text-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+        .hero-content h1 {
+            font-size: clamp(2.8rem, 8vw, 5.2rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+        .hero-content h1 span {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-content p {
+            font-size: 1.3rem;
+            font-weight: 300;
+            margin-top: 1.8rem;
+            max-width: 600px;
+            opacity: 0.9;
+        }
+        .slideshow-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 14px;
+            z-index: 20;
+            background: rgba(10, 20, 30, 0.25);
+            backdrop-filter: blur(8px);
+            padding: 10px 20px;
+            border-radius: 60px;
+        }
+        .slideshow-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        .slideshow-dot.active {
+            background: white;
+            transform: scale(1.3);
+            box-shadow: 0 0 12px #fff;
+        }
+
+        /* ---------- about ---------- */
+        .about {
+            padding: 100px 0 70px;
+        }
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-text h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1.4rem;
+            font-size: 1.1rem;
+        }
+        .about-image {
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: 0.3s;
+        }
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.8s;
+        }
+        .about-image:hover img {
+            transform: scale(1.03);
+        }
+
+        /* ---------- product grid (refined) ---------- */
+        .products {
+            padding: 80px 0;
+            background-color: var(--bg-surface);
+            border-radius: 40px;
+        }
+        .products-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 50px;
+        }
+        .filter-btn {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            color: var(--text-secondary);
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--gradient-accent);
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 12px 22px -10px var(--accent-start);
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 30px;
+        }
+        .product-card {
+            background: var(--bg-primary);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--card-shadow);
+            transition: 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--card-hover);
+        }
+        .product-image {
+            height: 280px;
+            overflow: hidden;
+        }
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+        .product-info {
+            padding: 22px 20px;
+        }
+        .product-info h3 {
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+        .product-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ---------- brands (clean mosaic) ---------- */
+        .brands {
+            padding: 90px 0;
+        }
+        .brands-logos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 20px;
+            align-items: center;
+        }
+        .brand-logo {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            transition: 0.2s;
+        }
+        .brand-logo:hover {
+            border-color: var(--accent-start);
+            transform: scale(1.02);
+            box-shadow: var(--card-shadow);
+        }
+        .brand-logo img {
+            max-width: 90%;
+            max-height: 60px;
+            filter: grayscale(60%) brightness(0.95);
+            transition: 0.2s;
+            opacity: 0.85;
+        }
+        .brand-logo:hover img {
+            filter: grayscale(0%) brightness(1.05);
+            opacity: 1;
+        }
+
+        /* ---------- testimonials (elegant slider) ---------- */
+        .customers {
+            padding: 90px 0;
+            background: var(--bg-surface);
+            border-radius: 40px;
+        }
+        .slider-container {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            border-radius: 36px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            aspect-ratio: 16/9;
+        }
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s ease-out;
+            height: 100%;
+        }
+        .customer-slide {
+            min-width: 100%;
+            position: relative;
+        }
+        .customer-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .customer-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent);
+            color: white;
+            padding: 2rem 2rem 1.8rem;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: 0.4s ease;
+        }
+        .customer-slide:hover .customer-info {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .customer-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .customer-review {
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .slider-btn {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .slider-btn:hover {
+            background: var(--gradient-accent);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* ---------- contact (dual card) ---------- */
+        .contact {
+            padding: 90px 0;
+        }
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+        }
+        .contact-info, .contact-form {
+            background: var(--bg-surface);
+            border-radius: 32px;
+            padding: 40px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--card-shadow);
+        }
+        .contact-info h3, .contact-form h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .contact-info p {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            color: var(--text-secondary);
+            margin-bottom: 1.2rem;
+        }
+        .contact-info i {
+            color: var(--accent-start);
+            width: 28px;
+            font-size: 1.3rem;
+        }
+        .contact-info a {
+            color: var(--accent-start);
+            text-decoration: none;  /* REMOVED underline from contact links */
+            font-weight: 500;
+        }
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 16px 22px;
+            background: var(--bg-primary);
+            border: 1.5px solid var(--border-light);
+            border-radius: 18px;
+            font-size: 1rem;
+            color: var(--text-primary);
+            transition: 0.2s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-start);
+            box-shadow: var(--focus-ring);
+        }
+        .btn-submit {
+            background: var(--gradient-accent);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 18px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 10px 20px -5px var(--accent-start);
+        }
+        .btn-submit:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -5px var(--accent-start);
+        }
+
+        /* floating widget */
+        .floating-contact {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+        }
+        .contact-button {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 15px 30px rgba(37,99,235,0.5);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .contact-button:hover {
+            transform: rotate(8deg) scale(1.08);
+        }
+        .contact-options {
+            position: absolute;
+            bottom: 85px;
+            right: 5px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px);
+            transition: 0.3s;
+        }
+        .contact-options.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .contact-option {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            transition: 0.2s;
+            text-decoration: none;  /* REMOVED underline from floating buttons */
+        }
+        .whatsapp { background: #25D366; }
+        .facebook { background: #1877F2; }
+        .phone { background: var(--gradient-accent); }
+        .contact-option:hover { transform: scale(1.15); }
+
+        /* ---------- FOOTER (completely redesigned – clean, modern, no underlines) ---------- */
+        footer {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 70px 0 25px;
+            border-radius: 40px 40px 0 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.2fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col p {
+            color: var(--footer-link);
+            line-height: 1.7;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            max-width: 280px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.2px;
+            color: white;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: var(--footer-link);
+            text-decoration: none;   /* NO UNDERLINE */
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            display: inline-block;
+        }
+
+        .footer-col ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .social-links-footer {
+            display: flex;
+            gap: 16px;
+            margin-top: 1rem;
+        }
+
+        .social-links-footer a {
+            background: rgba(255,255,255,0.05);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: 0.2s;
+            text-decoration: none;   /* NO UNDERLINE */
+            font-size: 1.2rem;
+        }
+
+        .social-links-footer a:hover {
+            background: var(--gradient-accent);
+            transform: translateY(-4px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            color: #5f7a9a;
+            font-size: 0.9rem;
+        }
+
+        /* responsiveness */
+        @media (max-width: 900px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+            .about-content, .contact-content {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--header-bg);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 40px 0;
+                gap: 2rem;
+                transition: left 0.3s;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title h2 { font-size: 2.2rem; }
+            .hero-content h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">Fiton<span>.lk</span></div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><span></span><span></span><span></span></button>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#brands">Brands</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="cloths.html">Shop</a></li>
+                <li class="theme-toggle">
+                    <label class="toggle-switch"><input type="checkbox" id="theme-toggle"><span class="slider"></span></label>
+                    <span class="toggle-label" id="theme-label">Dark</span>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-slideshow">
+        <div class="slide active" style="background-image: url('bn1.jpeg');"><div class="slide-overlay"></div></div>
+        <div class="slide" style="background-image: url('bn2.jpeg');"><div class="slide-overlay"></div></div>
+        <div class="slide" style="background-image: url('bn3.jpeg');"><div class="slide-overlay"></div></div>
+        <div class="slide" style="background-image: url('bn4.png');"><div class="slide-overlay"></div></div>
+
+    </div>
+    <div class="slideshow-controls">
+        <div class="slideshow-dot active" data-index="0"></div>
+        <div class="slideshow-dot" data-index="1"></div>
+        <div class="slideshow-dot" data-index="2"></div>
+        <div class="slideshow-dot" data-index="3"></div>
+        <div class="slideshow-dot" data-index="4"></div>
+    </div>
+    <div class="hero-content container">
+        <h1>Premium T-Shirt Printing <br><span>in Sri Lanka</span></h1>
+        <p>Sharp, vivid, durable — from corporate runs to custom drops, we craft tees that speak.</p>
+    </div>
+</section>
+
+<section id="about" class="about">
+    <div class="container">
+        <div class="section-title"><h2>About Fiton.lk</h2><p>Craft, quality & collaboration</p></div>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>We speak fabric & ink</h3>
+                <p>Based in Sri Lanka, we’ve printed for leading corporates, resorts, and sports teams. Every piece is handled with end‑to‑end precision — from design approval to the final stitch.</p>
+                <p>No minimums, maximum care. We help you stand out, whether it’s 20 staff shirts or 200 event tees.</p>
+                <p>This site is a curated portfolio. For orders, samples, or collabs, reach out directly.</p>
+            </div>
+            <div class="about-image"><img src="Design%20-%20raja.png" alt="printing process"></div>
+        </div>
+    </div>
+</section>
+
+<section id="products" class="products">
+    <div class="container">
+        <div class="section-title"><h2>Collections</h2><p>Recent work across segments</p></div>
+        <div class="products-filter">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="corporate">Corporate</button>
+            <button class="filter-btn" data-filter="events">Events</button>
+            <button class="filter-btn" data-filter="personal">Personal</button>
+            <button class="filter-btn" data-filter="promotional">Promotional</button>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+</section>
+
+<section id="brands" class="brands">
+    <div class="container">
+        <div class="section-title"><h2>Trusted partners</h2><p>Organisations we’ve printed for</p></div>
+        <div class="brands-logos" id="brandsLogos"></div>
+    </div>
+</section>
+
+<section id="customers" class="customers">
+    <div class="container">
+        <div class="section-title"><h2>Client stories</h2><p>Real people, real tees</p></div>
+        <div class="slider-container"><div class="slider-track" id="sliderTrack"></div></div>
+        <div class="slider-controls">
+            <button class="slider-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+            <div class="slideshow-controls" id="sliderDots" style="background:transparent; box-shadow:none; padding:0;"></div>
+            <button class="slider-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="contact">
+    <div class="container">
+        <div class="section-title"><h2>Get in touch</h2><p>Let’s talk about your next project</p></div>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>Contact info</h3>
+                <p><i class="fas fa-map-pin"></i> <span><strong>Pannipitiya</strong> No.519, High Level Rd</span></p>
+                <p><i class="fas fa-clock"></i> <span>Mon–Fri 9AM–6PM</span></p>
+                <p><i class="fas fa-map-pin"></i> <span><strong>Galle</strong> 184/1 Wakwella Rd</span></p>
+                <p><i class="fas fa-phone-alt"></i> <a href="tel:+94770355000">+94 77 035 5000</a></p>
+                <p><i class="fas fa-phone-alt"></i> <a href="tel:+9407066288">+94 70 706 6288</a></p>
+                <p><i class="fas fa-envelope"></i> <a href="mailto:fitonclothinglk@gmail.com">fitonclothinglk@gmail.com</a></p>
+            </div>
+            <div class="contact-form">
+                <h3>Send a message</h3>
+                <form id="contactForm">
+                    <div class="form-group"><label>Full name</label><input type="text" required></div>
+                    <div class="form-group"><label>Email address</label><input type="email" required></div>
+                    <div class="form-group"><label>Your message</label><textarea rows="4" required></textarea></div>
+                    <button type="submit" class="btn-submit">Send message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER – redesigned, no underlines, modern style -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Fiton.lk</h4>
+                <p>Precision printed apparel · Sri Lanka. Bringing your vision to life with sharp detail and premium materials.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#products">Portfolio</a></li>
+                    <li><a href="#brands">Clients</a></li>
+                    <li><a href="#contact">Inquire</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Privacy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <div class="social-links-footer">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <p style="margin-top: 1.5rem; color: var(--footer-link);">Colombo · Galle<br>+94 77 035 5000</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Fiton.lk — all rights reserved</p>
+        </div>
+    </div>
+</footer>
+
+<div class="floating-contact">
+    <div class="contact-options" id="contactOptions">
+        <a href="https://wa.me/+94770355000" class="contact-option whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" class="contact-option facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="tel:+94770355000" class="contact-option phone"><i class="fas fa-phone"></i></a>
+    </div>
+    <div class="contact-button" id="contactButton"><i class="fas fa-comment-dots"></i></div>
+</div>
+
+<script>
+    // ----- DATA -----
+    const productsData = [
+        { c: 'corporate', i: '678%20Mahinda.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Back%20Mahinda.png', t: 'Corporate Branding' },
+        { c: 'events', i: 'Mahinda%202.png', t: 'Event Uniforms' },
+        { c: 'corporate', i: 'Coats.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Coconut%20Cultivation%20Board.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Colombo%20Municipal%20Council.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Cyril%20Tea.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Design%20-%20raja.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Design%20-%20Rechmond.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Design%20copy%20MAHINDE.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'White%20Design.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Dickwella%20Resorts.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Drifters%20Group.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Engineering%20Excellency.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Final%20Jersey%20Design.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Mahinda%202%20FRONT.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Heaven%20Breeze%20Ahangama.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Maweli%20Group%20of%20Companies.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Mockup%20dtf.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'OCEAN%20VILLA%20DEN.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Polo%20Cut%20Design.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Polo%20Design%202.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Polo%20Design%203.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Polo%20Design.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Poya%20villa.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Rd%20T%20shrit%20Mokup.png', t: 'Corporate Branding' },
+        { c: 'events', i: 'See%20Lanka.png', t: 'Event Wearable' },
+        { c: 'corporate', i: 'siridhamma%20college%20Des%2002.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Softlogic%20Life.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'AL-%20DS.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'Coach%20Galle%20Fort%20Tennis.png', t: 'Corporate Branding' },
+        { c: 'corporate', i: 'FAMBOND%202.png', t: 'Corporate Branding' }
+    ];
+    const brandsData = ['araliya2.png','araliyag.png','dsi.png','abans.png','sampath.png','comb.png','peoplesb.png','youth.png','softlife.png','mahinda.png','davidp.png','dialog.png','feelan.png','siddalepa.png','nlb.png','mobitel.png','lbf.png','cameralk.png','singer.png','derana.png','swrnawahini.png','cecb.png','pintanna.png','host.png','emerald.png','ceat.png','raja.png','dtt.png','hilton.png','cbl.png','lolc.png','victoria.png','tabrane.png','siri.png','slsvs.png','dso.png','bat.png','gsc.png','asha.png','sun.png','dash.png','slef.png','tasman.png','lanmic.png','rrd.png','techno.png','coast.png','solar.png','ananke.png','ceypetco.png','oceanvilla.png','appit.png','bt2.png','bt3.png', 'nw1.jpeg','nw2.png','nw3.png','nw4.png','nw5.png'];
+
+    // ----- RENDER -----
+    const pGrid = document.getElementById('productsGrid');
+    productsData.forEach(p => {
+        pGrid.innerHTML += `<div class="product-card" data-category="${p.c}"><div class="product-image"><img src="${p.i}" alt="${p.t}" loading="lazy"></div><div class="product-info"><h3>${p.t}</h3><p>Premium DTF / screen print</p></div></div>`;
+    });
+    document.getElementById('brandsLogos').innerHTML = brandsData.map(b => `<div class="brand-logo"><img src="${b}" alt="partner" loading="lazy"></div>`).join('');
+
+    // ----- INTERACTIONS -----
+    document.addEventListener('DOMContentLoaded', () => {
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const nav = document.querySelector('.nav-links');
+        mobileBtn?.addEventListener('click', function() {
+            nav.classList.toggle('active');
+            const spans = this.querySelectorAll('span');
+            if (nav.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(5px,5px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(7px,-6px)';
+            } else {
+                spans.forEach(s => { s.style.transform = 'none'; s.style.opacity = '1'; });
+            }
+        });
+
+        // theme
+        const toggle = document.getElementById('theme-toggle');
+        const label = document.getElementById('theme-label');
+        const saved = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+            document.body.setAttribute('data-theme', 'dark');
+            toggle.checked = true;
+            label.innerText = 'Light';
+        } else label.innerText = 'Dark';
+        toggle.addEventListener('change', function() {
+            const theme = this.checked ? 'dark' : 'light';
+            document.body.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            label.innerText = theme === 'dark' ? 'Light' : 'Dark';
+        });
+
+        // filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.product-card');
+        filterBtns.forEach(btn => btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const f = btn.dataset.filter;
+            cards.forEach(c => c.style.display = (f === 'all' || c.dataset.category === f) ? 'block' : 'none');
+        }));
+
+        // floating contact
+        const cBtn = document.getElementById('contactButton');
+        const cOpts = document.getElementById('contactOptions');
+        cBtn.addEventListener('click', (e) => { e.stopPropagation(); cOpts.classList.toggle('active'); });
+        document.addEventListener('click', (e) => { if (!e.target.closest('.floating-contact')) cOpts.classList.remove('active'); });
+
+        // hero slides
+        const slides = document.querySelectorAll('.slide'), dots = document.querySelectorAll('.slideshow-dot');
+        let cur = 0, interval = setInterval(() => changeSlide(1), 5500);
+        function changeSlide(step) {
+            slides[cur].classList.remove('active'); dots[cur].classList.remove('active');
+            cur = (cur + step + slides.length) % slides.length;
+            slides[cur].classList.add('active'); dots[cur].classList.add('active');
+        }
+        dots.forEach((dot, i) => dot.addEventListener('click', () => { clearInterval(interval); changeSlide(i - cur); interval = setInterval(() => changeSlide(1), 5500); }));
+
+        // customer slider
+        const custTrack = document.getElementById('sliderTrack');
+        const custDots = document.getElementById('sliderDots');
+        const customers = [
+            { i: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500', n: 'John Doe', r: 'Sharp prints, even sharper service.' },
+            { i: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500', n: 'Sarah Chen', r: 'They nailed our corporate order — 150 shirts, perfect.' },
+            { i: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500', n: 'Mike Perera', r: 'Best quality in Sri Lanka. Will come back.' }
+        ];
+        customers.forEach((c, idx) => {
+            custTrack.innerHTML += `<div class="customer-slide"><img src="${c.i}" class="customer-image"><div class="customer-info"><div class="customer-name">${c.n}</div><div class="customer-review">${c.r}</div></div></div>`;
+            custDots.innerHTML += `<div class="slideshow-dot ${idx === 0 ? 'active' : ''}" data-cidx="${idx}"></div>`;
+        });
+        let custIndex = 0, custInt = setInterval(() => moveCust(1), 6000);
+        function moveCust(step) {
+            const custSlides = document.querySelectorAll('.customer-slide');
+            const custDotArr = document.querySelectorAll('#sliderDots .slideshow-dot');
+            custDotArr[custIndex]?.classList.remove('active');
+            custIndex = (custIndex + step + customers.length) % customers.length;
+            custTrack.style.transform = `translateX(-${custIndex * 100}%)`;
+            custDotArr[custIndex]?.classList.add('active');
+        }
+        document.getElementById('nextBtn').addEventListener('click', () => { clearInterval(custInt); moveCust(1); custInt = setInterval(() => moveCust(1), 6000); });
+        document.getElementById('prevBtn').addEventListener('click', () => { clearInterval(custInt); moveCust(-1); custInt = setInterval(() => moveCust(1), 6000); });
+    });
+</script>
+</body>
+</html>

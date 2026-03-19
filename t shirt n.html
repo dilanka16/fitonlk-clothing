@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiton | Custom T-Shirts & Caps</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Poppins:wght@200;300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #d44fa5;
+            --secondary-color: #f8e3f2;
+            --accent-color: #b33984;
+            --dark-color: #333333;
+            --light-color: #ffffff;
+            --gray-color: #f5f5f5;
+            --text-color: #444444;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: var(--light-color);
+            padding-top: 80px;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        /* Header & Navigation */
+        header {
+            width: 100%;
+        }
+        
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 5%;
+            background-color: var(--light-color);
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        
+        .logo img {
+            width: 120px;
+            height: auto;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin-left: 30px;
+            position: relative;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-link i {
+            margin-right: 8px;
+            font-size: 18px;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color);
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+        
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: var(--dark-color);
+            transition: var(--transition);
+        }
+        
+        /* Banner Section */
+        .banner-wrapper {
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .banner-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        
+        .banner-left {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .banner-right {
+            flex: 1;
+            text-align: center;
+            min-width: 300px;
+            position: relative;
+        }
+        
+        .product-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .product-image {
+            max-width: 100%;
+            height: auto;
+            transition: var(--transition);
+        }
+        
+        .logo-preview {
+            position: absolute;
+            z-index: 10;
+            transition: var(--transition);
+            max-width: 100px;
+            max-height: 60px;
+            object-fit: contain;
+        }
+        
+        /* T-shirt logo positions */
+        .logo-tshirt-right {
+            top: 30%;
+            right: 30%;
+            width: 20%;
+        }
+        
+        .logo-tshirt-center {
+            top: 30%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20%;
+        }
+        
+        .logo-tshirt-left {
+            top: 30%;
+            left: 30%;
+            width: 20%;
+        }
+        
+        /* Cap logo positions */
+        .logo-cap-front {
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25%;
+        }
+        
+        .logo-cap-side {
+            top: 20%;
+            right: 30%;
+            width: 20%;
+            transform: rotate(-15deg);
+        }
+        
+        .logo-cap-back {
+            top: 25%;
+            right: 25%;
+            width: 20%;
+        }
+        
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        h2 span {
+            color: var(--primary-color);
+        }
+        
+        p {
+            margin-bottom: 25px;
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+        
+        /* Buttons */
+        button {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            margin-right: 15px;
+            margin-bottom: 15px;
+        }
+        
+        button:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+        
+        #whatsapp-btn {
+            background-color: #25D366;
+        }
+        
+        #whatsapp-btn:hover {
+            background-color: #128C7E;
+        }
+        
+        /* Upload Button */
+        .upload-btn {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 15px;
+            font-weight: 500;
+            box-shadow: var(--shadow);
+        }
+        
+        .upload-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+        }
+        
+        .upload-btn i {
+            margin-right: 8px;
+        }
+        
+        #logo-upload {
+            display: none;
+        }
+        
+        /* Color Selection */
+        .color-content {
+            margin-top: 30px;
+        }
+        
+        .color-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        .color-groups {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .color {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .color:hover {
+            transform: scale(1.1);
+        }
+        
+        .active-color {
+            border: 2px solid var(--dark-color);
+            transform: scale(1.1);
+        }
+        
+        .color-white { background-color: #ffffff; border: 1px solid #eeeeee; }
+        .color-black { background-color: #000000; }
+        .color-yellow { background-color: #FFD700; }
+        .color-blue { background-color: #1E90FF; }
+        .color-red { background-color: #DC143C; }
+        
+        /* Logo Position Selection */
+        .position-content {
+            margin-top: 20px;
+        }
+        
+        .position-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        .position-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .position-btn {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .position-btn:hover, .position-btn.active {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+        }
+        
+        /* Chat Widget */
+        .chat-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .chat-button {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+        
+        .chat-button i {
+            font-size: 24px;
+            color: var(--light-color);
+        }
+        
+        .chat-button:hover {
+            transform: scale(1.1);
+        }
+        
+        .chat-options {
+            display: none;
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            flex-direction: column;
+            gap: 15px;
+            background-color: var(--light-color);
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .chat-options a {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .chat-options a i {
+            font-size: 20px;
+            color: var(--dark-color);
+        }
+        
+        .chat-options a:hover {
+            transform: scale(1.1);
+        }
+        
+        .chat-options a.whatsapp:hover {
+            background-color: #25D366;
+        }
+        
+        .chat-options a.whatsapp:hover i {
+            color: white;
+        }
+        
+        .chat-options a.messenger:hover {
+            background-color: #006AFF;
+        }
+        
+        .chat-options a.messenger:hover i {
+            color: white;
+        }
+        
+        .chat-options a.telegram:hover {
+            background-color: #0088cc;
+        }
+        
+        .chat-options a.telegram:hover i {
+            color: white;
+        }
+        
+        /* Animations */
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(212, 79, 165, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(212, 79, 165, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(212, 79, 165, 0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+            
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                gap: 0;
+                flex-direction: column;
+                background-color: var(--light-color);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-item {
+                margin: 16px 0;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .banner-content {
+                flex-direction: column;
+            }
+            
+            .banner-left, .banner-right {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <img src="https://via.placeholder.com/120x50/d44fa5/ffffff?text=FITON" alt="Fiton Logo">
+            </a>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active product-type" data-type="tshirt"><i class="fas fa-tshirt"></i> T-Shirts</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link product-type" data-type="cap"><i class="fas fa-hat-cowboy"></i> Caps</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link"><i class="fas fa-phone"></i> Contact</a>
+                </li>
+            </ul>
+            
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+
+        <div class="chat-container">
+            <div class="chat-button">
+                <i class="fa-brands fa-rocketchat"></i>
+            </div>
+            <div class="chat-options">
+                <a href="https://wa.me/+94770355000" class="whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://www.facebook.com/fiton" class="messenger" target="_blank">
+                    <i class="fa-brands fa-facebook-messenger"></i>
+                </a>
+                <a href="tel:+94770355000" class="telegram" target="_blank">
+                    <i class="fa-solid fa-phone"></i>
+                </a>
+            </div>
+        </div>
+
+        <section class="banner-wrapper">
+            <div class="banner-content">
+                <div class="banner-left">
+                    <h2><span id="product-title">Get a T-Shirt</span> of Your Choice!</h2>
+                    <p id="product-description">Express your style with a T-shirt that suits you best. Whether you prefer bold designs, minimal aesthetics, or something fun and quirky, we have the perfect pick for you. Made from high-quality fabric, our T-shirts ensure comfort and durability, making them a must-have in your wardrobe.</p>
+                    <button type="button"><a href="contact.html">Contact Us</a></button>
+                    <button id="whatsapp-btn">Send to WhatsApp Your Choice</button>
+
+                    <div class="upload-content">
+                        <label for="logo-upload" class="upload-btn">
+                            <i class="fas fa-upload"></i> Upload Your Logo
+                        </label>
+                        <input type="file" id="logo-upload" accept="image/*">
+                    </div>
+
+                    <div class="color-content">
+                        <h3>Select Color</h3>
+                        <div class="color-groups">
+                            <div class="color color-white active-color" data-color="white"></div>
+                            <div class="color color-black" data-color="black"></div>
+                            <div class="color color-yellow" data-color="yellow"></div>
+                            <div class="color color-blue" data-color="blue"></div>
+                            <div class="color color-red" data-color="red"></div>
+                        </div>
+                    </div>
+
+                    <div class="position-content">
+                        <h3>Logo Position</h3>
+                        <div class="position-buttons" id="position-buttons">
+                            <!-- Position buttons will be added dynamically based on product type -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="banner-right">
+                    <div class="product-container">
+                        <img src="images/tshirt_white.png" alt="Custom T-Shirt" class="product-image" id="product-image">
+                        <img src="https://via.placeholder.com/100x40/d44fa5/ffffff?text=YOUR+LOGO" alt="Your Logo" class="logo-preview logo-tshirt-right" id="logo-preview">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </header>
+
+    <script>
+        // Product data
+        const products = {
+            tshirt: {
+                title: "Get a T-Shirt",
+                description: "Express your style with a T-shirt that suits you best. Whether you prefer bold designs, minimal aesthetics, or something fun and quirky, we have the perfect pick for you. Made from high-quality fabric, our T-shirts ensure comfort and durability, making them a must-have in your wardrobe.",
+                colors: ["white", "black", "yellow", "blue", "red"],
+                positions: [
+                    { id: "right", name: "Right Chest", class: "logo-tshirt-right" },
+                    { id: "center", name: "Center Chest", class: "logo-tshirt-center" },
+                    { id: "left", name: "Left Chest", class: "logo-tshirt-left" }
+                ],
+                defaultPosition: "right"
+            },
+            cap: {
+                title: "Get a Cap",
+                description: "Top off your look with a custom cap that reflects your personality. Our caps are made from premium materials and designed for maximum comfort. Whether you're going for a sporty vibe or a casual look, our caps are the perfect accessory.",
+                colors: ["black", "white", "blue", "red", "yellow"],
+                positions: [
+                    { id: "front", name: "Front", class: "logo-cap-front" },
+                    { id: "side", name: "Side", class: "logo-cap-side" },
+                    { id: "back", name: "Back", class: "logo-cap-back" }
+                ],
+                defaultPosition: "front"
+            }
+        };
+
+        // Current product state
+        let currentProduct = "tshirt";
+        let currentColor = "white";
+        let currentPosition = "right";
+        let uploadedLogo = null;
+
+        // Initialize the page
+        $(document).ready(function() {
+            // Set up product type switching
+            $(".product-type").click(function(e) {
+                e.preventDefault();
+                const productType = $(this).data("type");
+                
+                // Update active state in navigation
+                $(".product-type").removeClass("active");
+                $(this).addClass("active");
+                
+                // Change product
+                changeProductType(productType);
+            });
+            
+            // Set up color selection
+            $(".color").click(function() {
+                const color = $(this).data("color");
+                changeColor(color);
+            });
+            
+            // Set up chat widget
+            $(".chat-button").click(function() {
+                $(".chat-options").fadeToggle(300);
+            });
+            
+            // Set up WhatsApp button
+            $("#whatsapp-btn").click(function() {
+                let message = `I'm interested in a custom ${currentProduct} with my logo.`;
+                
+                if (uploadedLogo) {
+                    message += ` I've uploaded my logo.`;
+                }
+                
+                message += ` Color: ${currentColor}, Position: ${currentPosition}`;
+                
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/+94770355000?text=${encodedMessage}`;
+                window.open(whatsappUrl, '_blank');
+            });
+            
+            // Set up mobile menu
+            $(".hamburger").click(function() {
+                $(".nav-menu").toggleClass("active");
+                $(".hamburger").toggleClass("active");
+            });
+            
+            // Set up logo upload
+            $("#logo-upload").change(function(e) {
+                handleLogoUpload(e);
+            });
+            
+            // Initialize with t-shirt
+            changeProductType("tshirt");
+        });
+
+        // Handle logo upload
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            // Check if file is an image
+            if (!file.type.match('image.*')) {
+                alert('Please upload an image file');
+                return;
+            }
+            
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                uploadedLogo = e.target.result;
+                $("#logo-preview").attr("src", uploadedLogo);
+            };
+            
+            reader.readAsDataURL(file);
+        }
+
+        // Change product type (T-shirt or Cap)
+        function changeProductType(productType) {
+            currentProduct = productType;
+            const product = products[productType];
+            
+            // Update product title and description
+            $("#product-title").text(product.title);
+            $("#product-description").text(product.description);
+            
+            // Update color options
+            updateColorOptions(product.colors);
+            
+            // Update position options
+            updatePositionOptions(product.positions, product.defaultPosition);
+            
+            // Change the product image
+            changeColor(currentColor);
+            
+            // Update the logo position
+            changePosition(currentPosition);
+        }
+
+        // Update color options based on product
+        function updateColorOptions(colors) {
+            const colorGroups = $(".color-groups");
+            colorGroups.empty();
+            
+            colors.forEach(color => {
+                const isActive = color === currentColor ? "active-color" : "";
+                colorGroups.append(
+                    `<div class="color color-${color} ${isActive}" data-color="${color}"></div>`
+                );
+            });
+            
+            // Reattach event listeners
+            $(".color").click(function() {
+                const color = $(this).data("color");
+                changeColor(color);
+            });
+        }
+
+        // Update position options based on product
+        function updatePositionOptions(positions, defaultPosition) {
+            const positionButtons = $("#position-buttons");
+            positionButtons.empty();
+            
+            positions.forEach(position => {
+                const isActive = position.id === currentPosition ? "active" : "";
+                positionButtons.append(
+                    `<button class="position-btn ${isActive}" data-position="${position.id}">${position.name}</button>`
+                );
+            });
+            
+            // Set default position if current position doesn't exist for this product
+            if (!positions.some(p => p.id === currentPosition)) {
+                currentPosition = defaultPosition;
+            }
+            
+            // Reattach event listeners
+            $(".position-btn").click(function() {
+                const position = $(this).data("position");
+                changePosition(position);
+            });
+        }
+
+        // Change product color
+        function changeColor(color) {
+            currentColor = color;
+            
+            // Update active color
+            $(".color").removeClass("active-color");
+            $(`.color[data-color="${color}"]`).addClass("active-color");
+            
+            // Update product image
+            $("#product-image").attr("src", `images/${currentProduct}_${color}.png`);
+        }
+
+        // Change logo position
+        function changePosition(position) {
+            currentPosition = position;
+            
+            // Update active position button
+            $(".position-btn").removeClass("active");
+            $(`.position-btn[data-position="${position}"]`).addClass("active");
+            
+            // Find position class
+            const product = products[currentProduct];
+            const positionObj = product.positions.find(p => p.id === position);
+            
+            // Update logo position
+            $("#logo-preview").removeClass().addClass("logo-preview").addClass(positionObj.class);
+        }
+    </script>
+</body>
+</html>

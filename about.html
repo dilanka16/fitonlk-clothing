@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Fiton.lk</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Poppins:wght@200;300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.1/css/fontawesome.min.css">
+    <script src="https://kit.fontawesome.com/17d9527542.js" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+</head>
+
+<style>
+.navbar {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background-color: #da46b3;
+    z-index: 1000;
+    width: 100vw;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+.logo img {
+    width: 125px;
+}
+
+nav {
+    flex: 1;
+    text-align: right;
+}
+
+nav ul {
+    display: flex;
+    list-style-type: none;
+    justify-content: flex-end;
+    padding: 0;
+    margin: 0;
+}
+
+nav ul li {
+    display: flex;
+    align-items: center;
+    margin-right: 20px;
+   
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: black;
+    font-size: 16px;
+}
+
+nav ul li i {
+    margin-right: 8px;
+    font-size: 18px;
+    color: black;
+}
+
+
+
+
+.chat-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.chat-button {
+    width: 60px;
+    height: 60px;
+    background-color: #f0ceea;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.chat-button i {
+    font-size: 24px;
+    color: #333;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.chat-options {
+    display: none;
+    position: absolute;
+    bottom: 70px;
+    right: 10px;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.chat-options a {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f0ceea;
+    border-radius: 50%;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.chat-options a i {
+    font-size: 20px;
+    color: #333;
+}
+
+.chat-options a:hover {
+    transform: scale(1.1);
+}
+
+
+body{
+    font-family: 'Outfit';
+    background: linear-gradient(#ffdad5,#fff7f9);
+}
+    </style>
+
+<body>
+
+
+    <div class="container">
+
+
+        <div class="navbar">
+            <div class="logo">
+                 <img src="Logo RGB.png" alt="Logo" style="height:60px; width:auto; display:block; padding-left:15px;">
+            </div>
+            <nav>
+                <ul>
+                    <i class="fa-solid fa-arrow-left"></i><a href="cloths.html">Back</a></li>
+                    <br><br><br><br>
+                    <li><i class="fa-solid fa-house"></i><a href="index.html">Home</a></li>
+                    
+                    <li><i class="fa-brands fa-unity"></i><a href="about.html">About</a></li>
+                    <li><i class="fa-solid fa-briefcase"></i><a href="contact.html">Contact</a></li>
+                   
+                </ul>
+            </nav>
+           
+        </div>
+
+    </div>
+    </div>
+    </div>
+
+<br><br><br><br><br>
+    <div class="abouts">
+        <div class="container">
+            <div class="content-abouts">
+                <div class="tle">
+                    <h1>About Us</h1>
+                </div>
+                <div class="content">
+                    <h3>Welcome To Fiton.lkt</h3>
+                    <p>Welcome to Fiton.lk! We are a team of passionate individuals who are dedicated to providing high-quality products and services to our customers. 
+                        With years of experience in our respective fields, we strive to create innovative solutions that meet the needs of our clients.
+                         Our mission is to deliver exceptional value to our customers, while maintaining a commitment to integrity, honesty, and transparency in all of our business practices.
+                          Thank you for choosing us, and we look forward to serving you!
+
+                        </p>
+                        <div class="btn">
+                            <a href="https://web.facebook.com/groups/244480717181560">Read More</a>
+                        </div>
+                </div>
+                <div class="social">
+                    <a href="https://www.facebook.com/fiton" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://wa.me/+94770355000" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.instagram.com/fitonclothing/" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="image-section">
+                <img src="mg.png">
+            </div>
+        </div>
+    </div>
+
+    <div class="chat-container">
+        <div class="chat-button">
+            <i class="fa-brands fa-rocketchat"></i>
+        </div>
+        <div class="chat-options">
+            <a href="https://wa.me/+94770355000" class="whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <br>
+            <a href="https://www.facebook.com/fiton" class="messenger" target="_blank">
+                <i class="fa-brands fa-facebook-messenger"></i>
+            </a>
+            <br>
+            <a href="tel:+94770355000" class="telegram" target="_blank">
+                <i class="fa-solid fa-phone"></i>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+         $(".chat-button").click(function () {
+             $(".chat-options").fadeToggle(300);
+         });
+     });
+     
+        </script>
+    </body>
+    </html>
+
+
+
+
+    
+
+
+    
